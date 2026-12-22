@@ -1,0 +1,24 @@
+number: 5
+title: A remainder in somebody else's storage
+species: Residuum alienum
+wing: gcobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing gcobol with GnuCOBOL on random programs
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  84 divided by 8 leaves 4. Ask for that 4 in a field of your own and gcobol obliges.
+  Ask for it in a field the caller passed in, and the program dies with a segmentation
+  fault.
+- >-
+  A field in the `LINKAGE SECTION` has no storage of its own, only an address that
+  arrives with the call. Anything that treats it as an ordinary field reads or writes
+  somewhere it shouldn't.
+links:
+- text: Listed in crustsmith
+  url: https://github.com/cobolverse/crustsmith#known-compiler-bugs
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/gcobol-remainder-linkage.cbl

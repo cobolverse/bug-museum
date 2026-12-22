@@ -1,0 +1,21 @@
+number: 14
+title: The error in a file with no errors
+species: Culpa translata
+wing: gnucobol
+found: '2026-12-15'
+found_by: >-
+  cobfront, while its COPY handling was being checked against GnuCOBOL's
+culprits:
+  gnucobol: null
+story:
+- >-
+  The program copies in a one-line file, then has a string that continues over two
+  lines. Both are fine on their own. Together, GnuCOBOL refuses the program, and
+  it blames the copied file, which has no strings that continue and nothing wrong
+  with it. (gcobol compiles it and loses the spaces, which is a separate exhibit.)
+- >-
+  Put any other line between the two and it compiles. Whoever meets this will spend
+  the first hour staring at the wrong file.
+links:
+- text: Report
+  url: https://github.com/cobolverse/crustsmith/issues/4

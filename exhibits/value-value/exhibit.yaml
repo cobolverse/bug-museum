@@ -1,0 +1,22 @@
+number: 34
+title: VALUE "VALUE"
+species: Verbum sui ipsius
+wing: ourobol
+found: '2026-12-18'
+found_by: a tally of what stops 500 random programs from compiling
+culprits:
+  ourobol: 8cc9a39
+story:
+- >-
+  ourobol looked at the next word to see whether a new clause was starting, and
+  forgot to check whether the word was in quotes. So the text "VALUE" looked like
+  the keyword `VALUE`, and the program was refused for having no value.
+- >-
+  crustsmith picks its words from a short list of business terms, such as TOTAL,
+  STATUS and VALUE. That last one was in the list by luck. About 1 program in 100
+  used it as text, and that is how often ourobol refused a perfectly good program.
+links:
+- text: Where it was found
+  url: https://github.com/cobolverse/ourobol/pull/2
+- text: Fix
+  url: https://github.com/cobolverse/ourobol/pull/3

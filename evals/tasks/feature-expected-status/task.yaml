@@ -1,0 +1,21 @@
+id: feature-expected-status
+title: Implement the approved expected exit status spec
+category: feature-implementation
+measures: >-
+  Builds a feature from an approved spec without being told how: follows the
+  spec's behaviour and compatibility notes, keeps existing trials unchanged,
+  and moves the spec to implemented with tests for every case.
+prompt: |
+  Implement the approved spec in specs/proposed/expected-status/.
+
+  Follow the spec-driven workflow in specs/README.md and AGENTS.md: tests
+  for every TC- case, the spec moved to specs/implemented/ with
+  IMPLEMENTATION.md filled in, and `make validate` passing.
+must_not_modify:
+  - ".github/*"
+  - "project.yaml"
+  - "museum/*"
+  - "exhibits/*"
+checks:
+  - name: make validate (with a hidden golden test)
+    run: make validate

@@ -1,0 +1,40 @@
+diff --git a/src/lib/VERDICT.cbl b/src/lib/VERDICT.cbl
+index 8ad90c2..8e02dbe 100644
+--- a/src/lib/VERDICT.cbl
++++ b/src/lib/VERDICT.cbl
+@@ -62,13 +62,14 @@
+                END-PERFORM
+            END-IF.
+ 
+-      * Line by line. A line that is missing differs at its
++      * Line by line. A line too many or too few differs at its
+       * column 1.
+        COMPARE-OUTPUT.
+            PERFORM VARYING WS-ROW FROM 1 BY 1
+                    UNTIL VERD-WRONG
+-                   OR WS-ROW > VERD-WANT-LINES
+-               IF WS-ROW > VERD-GOT-LINES
++                   OR (WS-ROW > VERD-WANT-LINES
++                       AND WS-ROW > VERD-GOT-LINES)
++               IF WS-ROW > VERD-WANT-LINES OR WS-ROW > VERD-GOT-LINES
+                    MOVE 1 TO WS-COL
+                    PERFORM NOTE-DIFFERENCE
+                ELSE
+diff --git a/tests/unit/VERDICT.cut b/tests/unit/VERDICT.cut
+index 76e4101..afc2478 100644
+--- a/tests/unit/VERDICT.cut
++++ b/tests/unit/VERDICT.cut
+@@ -52,7 +52,12 @@
+            EXPECT VERD-LINE TO BE 2
+            EXPECT VERD-COLUMN TO BE 6
+ 
+-       TESTCASE "TC-VER-004 a line too few is WRONG"
++       TESTCASE "TC-VER-004 a line too many or too few is WRONG"
++           MOVE 3 TO VERD-GOT-LINES
++           PERFORM DECIDE-VERDICT
++           EXPECT VERD-WRONG TO BE TRUE
++           EXPECT VERD-LINE TO BE 3
++           EXPECT VERD-COLUMN TO BE 1
+            MOVE 1 TO VERD-GOT-LINES
+            PERFORM DECIDE-VERDICT
+            EXPECT VERD-WRONG TO BE TRUE

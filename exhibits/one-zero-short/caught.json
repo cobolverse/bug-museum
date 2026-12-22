@@ -1,0 +1,24 @@
+{
+  "gcobol-16": {
+    "version": "16.0.1",
+    "verdict": "WRONG",
+    "output": [
+      "[0]"
+    ],
+    "at": [
+      1,
+      3
+    ]
+  },
+  "ferrobol": {
+    "version": "df4faef",
+    "verdict": "WRONG",
+    "output": [
+      "[    ]"
+    ],
+    "at": [
+      1,
+      2
+    ]
+  }
+}

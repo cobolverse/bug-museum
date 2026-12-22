@@ -1,0 +1,9 @@
+{
+  "cobol2rust": {
+    "version": "be25981",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "error: unsupported PIC character 'A' in 'A(5)'",
+    "status": 1
+  }
+}

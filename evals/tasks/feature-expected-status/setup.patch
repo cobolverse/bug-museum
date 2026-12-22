@@ -1,0 +1,86 @@
+diff --git a/specs/proposed/expected-status/DESIGN.md b/specs/proposed/expected-status/DESIGN.md
+new file mode 100644
+index 0000000..f74b5e6
+--- /dev/null
++++ b/specs/proposed/expected-status/DESIGN.md
+@@ -0,0 +1,17 @@
++# Design: expected-status
++
++## Components
++
++`copybooks` (one field), `lib` (one comparison), `app` (one kind of line).
++
++## Interfaces
++
++`VERD-WANT-RC` in `VERD-REC`; the `S n` line.
++
++## Alternatives considered
++
++- **Expecting a crash:** no exhibit needs a program that should crash.
++
++## Risks
++
++Callers that don't set the field: `INITIALIZE VERD-REC` makes it 0.
+diff --git a/specs/proposed/expected-status/IMPLEMENTATION.md b/specs/proposed/expected-status/IMPLEMENTATION.md
+new file mode 100644
+index 0000000..056baa4
+--- /dev/null
++++ b/specs/proposed/expected-status/IMPLEMENTATION.md
+@@ -0,0 +1,3 @@
++# Implementation: expected-status
++
++Not implemented yet.
+diff --git a/specs/proposed/expected-status/SPEC.md b/specs/proposed/expected-status/SPEC.md
+new file mode 100644
+index 0000000..1d257ad
+--- /dev/null
++++ b/specs/proposed/expected-status/SPEC.md
+@@ -0,0 +1,34 @@
++---
++id: expected-status
++title: Programs that should end with a status other than 0
++status: approved
++owner: "@iladin"
++approved_by: "@iladin"
++interfaces: [VERDICT, museum-judge]
++---
++
++# Expected exit status
++
++## Problem
++
++Some bugs are about `RETURN-CODE`: a program that should end with status 4 and
++ends with 0. The judge can't show one. It takes 0 as the only right status.
++
++## Behaviour
++
++`VERD-REC` gets a new input, `VERD-WANT-RC` (`PIC 9(3)`), directly after
++`VERD-RUN-RC`: the status the program should end with. When the output is
++right, the verdict is `VERD-RIGHT` if `VERD-RUN-RC` equals `VERD-WANT-RC` and
++`VERD-BAD-EXIT` if not. All other verdicts, and their order, stay as they are.
++A status over 128 is still a crash, whatever was expected.
++
++`museum-judge` takes a new line, `S n`: the status the program should end with,
++0 to 255 like `C` and `R`, and 0 if left out.
++
++## Compatibility
++
++A trial without an `S` line gets the verdict it got before.
++
++## Non-goals
++
++A field for it in `exhibit.yaml`.
+diff --git a/specs/proposed/expected-status/TEST-CASES.md b/specs/proposed/expected-status/TEST-CASES.md
+new file mode 100644
+index 0000000..814e8ac
+--- /dev/null
++++ b/specs/proposed/expected-status/TEST-CASES.md
+@@ -0,0 +1,8 @@
++# Test cases: expected-status
++
++| ID | Case | Expected | Test |
++|---|---|---|---|
++| TC-XST-001 | Right output, status 4, 4 expected | RIGHT | tests/unit |
++| TC-XST-002 | Right output, status 0, 4 expected | BAD-EXIT | tests/unit |
++| TC-XST-003 | Status 139, 139 expected | CRASHED | tests/unit |
++| TC-XST-004 | `R 4` and `S 4`, output right | `RIGHT` | tests/golden |

@@ -1,0 +1,35 @@
+{
+  "gcobol-16": {
+    "version": "16.0.1",
+    "verdict": "WRONG",
+    "output": [
+      "[-    ]"
+    ],
+    "at": [
+      1,
+      3
+    ]
+  },
+  "cobol2rust": {
+    "version": "be25981",
+    "verdict": "WRONG",
+    "output": [
+      "[2D2D2]"
+    ],
+    "at": [
+      1,
+      2
+    ]
+  },
+  "ferrobol": {
+    "version": "df4faef",
+    "verdict": "WRONG",
+    "output": [
+      "[2D2D2]"
+    ],
+    "at": [
+      1,
+      2
+    ]
+  }
+}

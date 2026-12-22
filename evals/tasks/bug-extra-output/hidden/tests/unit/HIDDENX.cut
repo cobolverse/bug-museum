@@ -1,0 +1,23 @@
+      *> Hidden test for the bug-extra-output eval.
+       TESTSUITE "HIDDEN: extra output"
+       PROGRAM "../../src/lib/VERDICT.cbl"
+
+       BEFORE-EACH
+           INITIALIZE VERD-REC
+
+       TESTCASE "TC-VER-004 an extra line after the right ones"
+           MOVE 1 TO VERD-WANT-LINES
+           MOVE 2 TO VERD-WANT-LEN(1)
+           MOVE "OK" TO VERD-WANT-TEXT(1)
+           MOVE 2 TO VERD-GOT-LINES
+           MOVE VERD-WANT(1) TO VERD-GOT(1)
+           PERFORM DECIDE-VERDICT
+           EXPECT VERD-WRONG TO BE TRUE
+           EXPECT VERD-LINE TO BE 2
+           EXPECT VERD-COLUMN TO BE 1
+
+       TESTCASE "TC-VER-004 output where none is wanted"
+           MOVE 1 TO VERD-GOT-LINES
+           PERFORM DECIDE-VERDICT
+           EXPECT VERD-WRONG TO BE TRUE
+           EXPECT VERD-LINE TO BE 1

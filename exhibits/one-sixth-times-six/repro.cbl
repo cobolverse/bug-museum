@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SIXTHS.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9 VALUE 1.
+       01 D PIC 9V9 VALUE 0.
+       PROCEDURE DIVISION.
+           COMPUTE D = N / 6 * 6
+           DISPLAY D
+           STOP RUN.

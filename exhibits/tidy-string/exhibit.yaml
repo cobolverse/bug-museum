@@ -1,0 +1,23 @@
+number: 16
+title: Too tidy by one space
+species: Cauda deleta
+wing: cobol2rust
+found: '2026-12-15'
+found_by: crustsmith-diff, seed 242 of 300
+culprits:
+  cobol2rust: f8607a8
+  ferrobol: df4faef
+story:
+- >-
+  `MOVE` fills the rest of a field with spaces. `STRING` doesn't: it writes the
+  characters it was given and leaves the rest as it was. The last character here
+  should still be the 0 that was there before.
+- >-
+  Both translators tidied up after themselves and wrote a space. In a test it is
+  a character nobody can see. In a file with fixed-width records it is a changed
+  record.
+links:
+- text: Report
+  url: https://github.com/cobolverse/cobol2rust/issues/7
+- text: Fix in cobol2rust
+  url: https://github.com/cobolverse/cobol2rust/pull/11

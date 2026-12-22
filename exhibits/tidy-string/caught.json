@@ -1,0 +1,24 @@
+{
+  "cobol2rust": {
+    "version": "f8607a8",
+    "verdict": "WRONG",
+    "output": [
+      "ITEM  FIELD "
+    ],
+    "at": [
+      1,
+      12
+    ]
+  },
+  "ferrobol": {
+    "version": "df4faef",
+    "verdict": "WRONG",
+    "output": [
+      "ITEM  FIELD "
+    ],
+    "at": [
+      1,
+      12
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. NONAME.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 D1.
+          05 D2 PIC 9 VALUE 7.
+          05 REDEFINES D2 PIC X.
+       PROCEDURE DIVISION.
+           DISPLAY D2
+           STOP RUN.

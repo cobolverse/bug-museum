@@ -1,0 +1,24 @@
+{
+  "cobol2rust": {
+    "version": "f8607a8",
+    "verdict": "WRONG",
+    "output": [
+      "HITS 0"
+    ],
+    "at": [
+      1,
+      6
+    ]
+  },
+  "ferrobol": {
+    "version": "03a98c3",
+    "verdict": "WRONG",
+    "output": [
+      "HITS 0"
+    ],
+    "at": [
+      1,
+      6
+    ]
+  }
+}

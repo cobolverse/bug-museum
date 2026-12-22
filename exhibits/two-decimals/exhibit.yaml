@@ -1,0 +1,23 @@
+number: 26
+title: Seven hundred and eleven became seventy-one
+species: Decimalis tertia
+wing: ferrobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing ferrobol with GnuCOBOL on random programs
+culprits:
+  ferrobol: 03a98c3
+story:
+- >-
+  The field has three decimal places. ferrobol stores every number with two. When
+  this was found, it kept the 71, dropped the last 1, and then printed the 71 one
+  place too far right: `.071`.
+- >-
+  It has since learned to print the digits where they belong, so today it shows
+  `.710`. The missing 1 needs a wider number everywhere in the compiler, which is
+  a bigger job. Several bugs in this room come from the same two decimal places.
+links:
+- text: Report
+  url: https://github.com/cobolverse/ferrobol/issues/3
+- text: Half of a fix
+  url: https://github.com/cobolverse/ferrobol/pull/8

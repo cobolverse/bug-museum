@@ -1,0 +1,23 @@
+number: 38
+title: The compilers were right
+species: Alius solus
+wing: false-alarms
+found: '2026-12-07'
+found_by: cobolc, when every one of its tests failed at once
+culprits:
+  gnucobol: null
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  A choice with only an "otherwise" looks silly, and it looks legal. GnuCOBOL and
+  gcobol both refuse it. The first time cobolc generated one, nothing it produced
+  would compile, and it was written up as a compiler bug.
+- >-
+  The standard asks for at least one ordinary `WHEN` before `WHEN OTHER`. The two
+  big compilers are following it. The three small ones in this museum let it through,
+  which is friendlier, and means a program that works on them may not work anywhere
+  else.
+links:
+- text: cobolc's incident reports
+  url: https://cobolverse.github.io/cobolc/

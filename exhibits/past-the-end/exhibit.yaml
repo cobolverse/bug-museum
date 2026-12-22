@@ -1,0 +1,26 @@
+number: 7
+title: Reading off the end of the field
+species: Memoria transgressa
+wing: gcobol
+found: '2026-12-18'
+found_by: >-
+  crustsmith-diff, comparing gcobol with GnuCOBOL on random programs
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  `A(15:)` means "from the 15th character to the end", which is six characters.
+  gcobol copies twenty. It starts at the right place and keeps going, past the end
+  of `A` and into whatever is stored next. Here that is `I`, so the 07 in the output
+  is a different variable.
+- >-
+  In this repro the neighbour is a harmless counter. In a real program it could
+  be anything the program keeps in memory, which is why reading past the end of
+  a buffer counts as a security problem in most languages. Writing the length out,
+  `A(15:6)`, avoids it.
+links:
+- text: Listed in crustsmith
+  url: https://github.com/cobolverse/crustsmith#known-compiler-bugs
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/gcobol-refmod-tail.cbl

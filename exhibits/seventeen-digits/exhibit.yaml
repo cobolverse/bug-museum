@@ -1,0 +1,26 @@
+number: 15
+title: One too many, at seventeen digits
+species: Fluctuans rotundus
+wing: cobol2rust
+found: '2026-12-15'
+found_by: crustsmith-diff, seed 172 of 300
+culprits:
+  cobol2rust: f8607a8
+  ferrobol: 03a98c3
+story:
+- >-
+  COBOL counts in decimal and is exact. cobol2rust did this sum in floating point,
+  which carries about 16 significant digits. The answer has 17, so the last two
+  were rounded and the total came out one too high.
+- >-
+  One in seventeen quadrillion sounds harmless. It is also exactly the kind of difference
+  that makes two ledgers disagree, and avoiding it is one reason banks still run
+  COBOL. cobol2rust now works these sums out in 128-bit integers.
+- >-
+  ferrobol fails on the same program for another reason. The number overflows its
+  64-bit arithmetic, and what is left has nothing to do with the question.
+links:
+- text: Report
+  url: https://github.com/cobolverse/cobol2rust/issues/7
+- text: Fix in cobol2rust
+  url: https://github.com/cobolverse/cobol2rust/pull/11

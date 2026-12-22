@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CONT.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 T PIC X(60) VALUE "ONE
+      -    "TWO".
+       PROCEDURE DIVISION.
+           DISPLAY "[" T "]"
+           STOP RUN.

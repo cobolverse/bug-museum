@@ -1,0 +1,16 @@
+{
+  "gcobol-15": {
+    "version": "15.2.0",
+    "verdict": "CRASHED",
+    "output": [],
+    "message": "a.out: fatal exception: repro.cbl:9: MOVE: EC-BOUND-SUBSCRIPT (Subscript out of bounds)",
+    "status": 134
+  },
+  "gcobol-16": {
+    "version": "16.0.1",
+    "verdict": "CRASHED",
+    "output": [],
+    "message": "a.out: fatal exception: repro.cbl:9: MOVE: EC-BOUND-SUBSCRIPT (Subscript out of bounds)",
+    "status": 134
+  }
+}

@@ -1,0 +1,24 @@
+number: 25
+title: One parser, two wrong compilers
+species: Error communis
+wing: shared
+found: '2026-12-19'
+found_by: a web server in COBOL, being built with cobol2rust
+culprits:
+  cobol2rust: be25981
+  ferrobol: df4faef
+story:
+- >-
+  `&` joins two strings, and `X"41"` is the letter A written as its character code.
+  The parser joined the code instead of the letter, and `2324A` became `232441`,
+  cut to five characters.
+- >-
+  cobol2rust and ferrobol print the same wrong answer because they share a parser,
+  cobfront. Sharing it fixed a row of bugs in both at once, and several of them
+  are in this museum. The price is on this pin: when the shared part is wrong, the
+  two agree with each other perfectly.
+links:
+- text: Where it was noticed
+  url: https://github.com/cobolverse/cobol2rust/pull/26
+- text: cobfront
+  url: https://github.com/cobolverse/cobfront

@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. T.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       COPY LIBBOOK.
+       01 GREETING PIC X(48) VALUE "HELLO
+      -    "THERE".
+       PROCEDURE DIVISION.
+           DISPLAY "[" GREETING "]"
+           STOP RUN.

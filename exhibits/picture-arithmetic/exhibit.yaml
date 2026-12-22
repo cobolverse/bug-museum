@@ -1,0 +1,22 @@
+number: 30
+title: Four plus two is six digits
+species: Pictura inflata
+wing: ferrobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing ferrobol with GnuCOBOL on random programs
+culprits:
+  ferrobol: 03a98c3
+story:
+- >-
+  `9(4)V9(2)` is four digits, a decimal point and two digits. `9(4)V99` means the
+  same. ferrobol understood the second and misread the first: it saw the `(2)` and
+  added two more digits in front of the point.
+- >-
+  It went away when ferrobol dropped its own parser for cobfront's, which nobody
+  did for the sake of this bug.
+links:
+- text: Report
+  url: https://github.com/cobolverse/ferrobol/issues/3
+- text: The new parser
+  url: https://github.com/cobolverse/ferrobol/pull/5

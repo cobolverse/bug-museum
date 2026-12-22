@@ -1,0 +1,24 @@
+number: 6
+title: IS, or NOT, but not IS NOT
+species: Negatio recusata
+wing: gcobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing gcobol with GnuCOBOL on random programs
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  COBOL lets a program define its own classes of characters and then ask about them
+  in near-English: `IF X IS HEXDIGIT`. gcobol accepts that. It accepts `IF X NOT
+  HEXDIGIT`. It refuses `IF X IS NOT HEXDIGIT`, which is how most people would say
+  it.
+- >-
+  This is the gentlest kind of compiler bug. It says no at compile time, names the
+  line, and nobody ships a wrong answer because of it.
+links:
+- text: Listed in crustsmith
+  url: https://github.com/cobolverse/crustsmith#known-compiler-bugs
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/gcobol-is-not-class.cbl

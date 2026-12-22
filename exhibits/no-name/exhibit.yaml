@@ -1,0 +1,23 @@
+number: 22
+title: The field with no name
+species: Res anonyma
+wing: cobol2rust
+found: '2026-12-19'
+found_by: cobreduce, while shrinking a different bug
+culprits:
+  cobol2rust: f8607a8
+  ferrobol: 03a98c3
+story:
+- >-
+  COBOL fields don't need names. Leave one out and the compiler carries on, which
+  is handy for padding. Here the unnamed field is a second view of the one before
+  it. cobol2rust took `REDEFINES` for the name and got lost, and ferrobol did much
+  the same.
+- >-
+  It is a bug found inside another bug. cobreduce was shrinking a program that failed
+  for lack of `REDEFINES` support, and its last step was to delete the field's name.
+  When the feature was added the original program compiled, and the reduced one
+  still didn't.
+links:
+- text: What cobreduce kept
+  url: https://github.com/cobolverse/cobreduce/tree/main/examples/reject-unnamed-redefines

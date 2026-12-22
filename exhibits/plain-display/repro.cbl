@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DISP.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 E PIC S9(3) VALUE 12.
+       01 T PIC X(5) VALUE "AB".
+       PROCEDURE DIVISION.
+           DISPLAY E
+           DISPLAY T "|"
+           STOP RUN.

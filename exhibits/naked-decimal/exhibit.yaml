@@ -1,0 +1,21 @@
+number: 21
+title: A number that starts with a dot
+species: Punctum nudum
+wing: cobol2rust
+found: '2026-12-20'
+found_by: cobolt, the compiler explorer, building its first page
+culprits:
+  cobol2rust: f8607a8
+  ferrobol: 03a98c3
+story:
+- >-
+  In COBOL a full stop ends a sentence, and it is also the decimal point. `VALUE
+  .085.` has one of each. Both compilers first read the dot as the end of the sentence
+  and refused the rest.
+- >-
+  Sharing a parser fixed that for both, and uncovered a smaller bug behind it. This
+  field has no digits before the point, so it should display as `.085`. Both print
+  a 0 in front, and ferrobol also loses the 5, since it only keeps two decimal places.
+links:
+- text: Report
+  url: https://github.com/cobolverse/cobol2rust/issues/31

@@ -1,0 +1,92 @@
+diff --git a/tests/unit/VERDICT.cut b/tests/unit/VERDICT.cut
+index ffc7153..28f2637 100644
+--- a/tests/unit/VERDICT.cut
++++ b/tests/unit/VERDICT.cut
+@@ -52,30 +52,6 @@
+            EXPECT VERD-LINE TO BE 2
+            EXPECT VERD-COLUMN TO BE 6
+ 
+-       TESTCASE "TC-VER-004 a line too many or too few is WRONG"
+-           MOVE 1 TO VERD-GOT-LINES
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-WRONG TO BE TRUE
+-           EXPECT VERD-LINE TO BE 2
+-           EXPECT VERD-COLUMN TO BE 1
+-           MOVE 3 TO VERD-GOT-LINES
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-WRONG TO BE TRUE
+-           EXPECT VERD-LINE TO BE 3
+-           EXPECT VERD-COLUMN TO BE 1
+-
+-       TESTCASE "TC-VER-005 a signal is CRASHED, whatever it printed"
+-           MOVE 139 TO VERD-RUN-RC
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-CRASHED TO BE TRUE
+-           EXPECT VERD-LINE TO BE 0
+-           MOVE 129 TO VERD-RUN-RC
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-CRASHED TO BE TRUE
+-           MOVE 0 TO VERD-GOT-LINES
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-CRASHED TO BE TRUE
+-
+        TESTCASE "TC-VER-006 a compiler error is REFUSED"
+            MOVE 1 TO VERD-COMPILE-RC
+            PERFORM DECIDE-VERDICT
+@@ -93,56 +69,6 @@
+            PERFORM DECIDE-VERDICT
+            EXPECT VERD-HUNG TO BE TRUE
+ 
+-       TESTCASE "TC-VER-008 right output, bad status is BAD-EXIT"
+-           MOVE 1 TO VERD-RUN-RC
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-EXIT TO BE TRUE
+-           EXPECT VERD-LINE TO BE 0
+-           MOVE 128 TO VERD-RUN-RC
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-EXIT TO BE TRUE
+-           MOVE "R=00000" TO VERD-GOT-TEXT(2)
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-WRONG TO BE TRUE
+-
+-       TESTCASE "TC-VER-009 a trial that doesn't fit is BAD-INPUT"
+-           MOVE 121 TO VERD-WANT-LEN(2)
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-INPUT TO BE TRUE
+-           MOVE 7 TO VERD-WANT-LEN(2)
+-           MOVE 121 TO VERD-GOT-LEN(2)
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-INPUT TO BE TRUE
+-           MOVE 7 TO VERD-GOT-LEN(2)
+-           MOVE 121 TO VERD-GOT-LEN(1)
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-INPUT TO BE TRUE
+-           MOVE 7 TO VERD-GOT-LEN(1)
+-           MOVE 121 TO VERD-WANT-LEN(1)
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-INPUT TO BE TRUE
+-           MOVE 7 TO VERD-WANT-LEN(1)
+-           MOVE 21 TO VERD-WANT-LINES
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-INPUT TO BE TRUE
+-           MOVE 2 TO VERD-WANT-LINES
+-           MOVE 21 TO VERD-GOT-LINES
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-BAD-INPUT TO BE TRUE
+-
+-       TESTCASE "TC-VER-010 20 lines of 120 characters fit"
+-           MOVE 20 TO VERD-WANT-LINES
+-           MOVE 20 TO VERD-GOT-LINES
+-           MOVE 120 TO VERD-WANT-LEN(20)
+-           MOVE 120 TO VERD-GOT-LEN(20)
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-RIGHT TO BE TRUE
+-           MOVE "!" TO VERD-GOT-TEXT(20)(120:1)
+-           PERFORM DECIDE-VERDICT
+-           EXPECT VERD-WRONG TO BE TRUE
+-           EXPECT VERD-LINE TO BE 20
+-           EXPECT VERD-COLUMN TO BE 120
+-
+        TESTCASE "TC-VER-011 nothing survives from the previous call"
+            MOVE "R=00000" TO VERD-GOT-TEXT(2)
+            PERFORM DECIDE-VERDICT

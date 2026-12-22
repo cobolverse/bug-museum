@@ -1,0 +1,21 @@
+number: 29
+title: 839.58 short
+species: Usura perdita
+wing: ferrobol
+found: '2026-12-15'
+found_by: >-
+  cobol-bench, which checks every answer before it times anything
+culprits:
+  ferrobol: 03a98c3
+story:
+- >-
+  Two thirds, plus half a cent, cut to cents, is 0.67. That is how people round
+  money by hand. ferrobol cut the two thirds to 0.66 before adding, and its half
+  a cent had already become nothing.
+- >-
+  The benchmark works out a day's interest on 20,000 loans. ferrobol's total was
+  839.58 short. Each loan was out by about four cents, which is too little for anyone
+  to notice and always in the same direction.
+links:
+- text: Report
+  url: https://github.com/cobolverse/ferrobol/issues/2

@@ -1,0 +1,13 @@
+{
+  "ferrobol": {
+    "version": "03a98c3",
+    "verdict": "WRONG",
+    "output": [
+      "549398.071"
+    ],
+    "at": [
+      1,
+      8
+    ]
+  }
+}

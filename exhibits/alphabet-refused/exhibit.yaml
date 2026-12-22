@@ -1,0 +1,20 @@
+number: 20
+title: A is not a letter
+species: Littera ignota
+wing: cobol2rust
+found: '2026-12-20'
+found_by: cobol-conformance, test T2-045, on its first run
+culprits:
+  cobol2rust: be25981
+story:
+- >-
+  `PIC X` holds any character, `PIC 9` holds digits, and `PIC A` holds letters.
+  `A` has been in the language since the beginning, and almost nobody uses it, because
+  `X` does the same job.
+- >-
+  So a compiler can be fuzzed for weeks, run real programs, and never learn that
+  it exists. The random generators didn't write it either. What found it was the
+  dullest tool of all: a checklist of the standard, one test for each item.
+links:
+- text: Report
+  url: https://github.com/cobolverse/cobol2rust/issues/30

@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. QUOT.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 X PIC 9(7) VALUE 2847816.
+       PROCEDURE DIVISION.
+           COMPUTE X = 944 / 7 - X / 7
+           DISPLAY X
+           STOP RUN.
