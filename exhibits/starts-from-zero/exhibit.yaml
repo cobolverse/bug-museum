@@ -15,5 +15,7 @@ story:
   Most programs set the counter to 0 just before, and those are fine. The fuzzer
   doesn't know about good habits, so it found this within its first 15 programs.
 links:
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/27
 - text: The nightly run that found it
   url: https://github.com/cobolverse/crustsmith/pull/16

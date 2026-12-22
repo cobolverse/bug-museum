@@ -16,6 +16,8 @@ story:
   meets a feature it left out. The fix is a new way to store everything, and it
   was already being written when the fuzzer filed its evidence.
 links:
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/27
 - text: The rewrite
   url: https://github.com/cobolverse/ferrobol/pull/21
 - text: The nightly agreement board

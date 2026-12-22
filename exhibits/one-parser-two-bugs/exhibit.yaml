@@ -18,6 +18,8 @@ story:
   are in this museum. The price is on this pin: when the shared part is wrong, the
   two agree with each other perfectly.
 links:
+- text: Report
+  url: https://github.com/cobolverse/cobfront/issues/13
 - text: Where it was noticed
   url: https://github.com/cobolverse/cobol2rust/pull/26
 - text: cobfront

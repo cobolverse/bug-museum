@@ -14,12 +14,16 @@ story:
   is full, so the field should hold five dashes. gcobol 16 writes one and gives
   up. gcobol 15 got it right.
 - >-
-  cobol2rust and ferrobol make a different mistake with the same line, and make
-  it together, because they share a parser. They repeat the digits of the code instead
-  of the character, and print `2D2D2`.
+  cobol2rust and ferrobol make a different mistake with the same line, and both make
+  the same one. The parser they share hands them the character's code, and neither
+  remembers to decode it. They repeat the digits instead, and print `2D2D2`.
 - >-
   It turned up when ourobol learned hexadecimal literals and its new test was run
   through every compiler to agree on the right answer. They didn't agree.
 links:
+- text: Report for cobol2rust
+  url: https://github.com/cobolverse/cobol2rust/issues/39
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/31
 - text: Known stage-0 bugs in ourobol
   url: https://github.com/cobolverse/ourobol#readme

@@ -17,6 +17,8 @@ story:
   a character nobody can see. In a file with fixed-width records it is a changed
   record.
 links:
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/27
 - text: Report
   url: https://github.com/cobolverse/cobol2rust/issues/7
 - text: Fix in cobol2rust

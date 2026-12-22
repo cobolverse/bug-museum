@@ -20,5 +20,7 @@ story:
   gcobol 15 is right and 16 is wrong, so something changed between them. That makes
   it a regression. ferrobol misses too, further off: it leaves the group blank.
 links:
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/27
 - text: The nightly agreement board
   url: https://cobolverse.github.io/#agreement
