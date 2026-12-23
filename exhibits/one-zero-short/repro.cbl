@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. GRPZERO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 G VALUE ZERO.
+          05 A PIC X(4).
+       PROCEDURE DIVISION.
+           DISPLAY "[" A "]"
+           STOP RUN.

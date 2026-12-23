@@ -1,0 +1,13 @@
+{
+  "ferrobol": {
+    "version": "df4faef",
+    "verdict": "WRONG",
+    "output": [
+      "03"
+    ],
+    "at": [
+      1,
+      1
+    ]
+  }
+}

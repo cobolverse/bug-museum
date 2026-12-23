@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. LASTELEM.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9 VALUE 2.
+       01 T.
+          05 E PIC X OCCURS 2 TIMES.
+       PROCEDURE DIVISION.
+           MOVE "x" TO E(N)
+           DISPLAY "E(2) IS " E(2)
+           STOP RUN.

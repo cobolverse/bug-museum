@@ -1,0 +1,9 @@
+{
+  "ourobol": {
+    "version": "8cc9a39",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "ourobol: line 5: VALUE needs a literal (at VALUE)",
+    "status": 1
+  }
+}

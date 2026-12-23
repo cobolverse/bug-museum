@@ -1,0 +1,23 @@
+number: 13
+title: A fresh start that ends the caller
+species: Initium fatale
+wing: gnucobol
+found: '2026-12-12'
+found_by: crustsmith, on the day it learned to write IS INITIAL
+culprits:
+  gnucobol: null
+story:
+- >-
+  `IS INITIAL` asks for a subprogram that starts from scratch on every call. This
+  one does nothing at all: it is called, and it returns. The caller then adds 1
+  to 5 and crashes.
+- >-
+  Put the two programs in separate files and it works. A likely reading is that
+  cleaning up after the subprogram also cleans up something the caller was still
+  using, but that is a guess.
+- >-
+  It was first seen in GnuCOBOL 3.1.2, and 3.2 still does it. crustsmith only writes
+  `IS INITIAL` when it is asked for programs that hit known bugs.
+links:
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/initial-compute.cbl

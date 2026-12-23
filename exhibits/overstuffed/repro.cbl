@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TRUNC.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 D PIC 99 VALUE 0.
+       PROCEDURE DIVISION.
+           MOVE 1234 TO D
+           DISPLAY D
+           STOP RUN.

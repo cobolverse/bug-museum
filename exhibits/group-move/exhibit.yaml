@@ -1,0 +1,24 @@
+number: 33
+title: The move that moved nothing
+species: Translatio vana
+wing: ferrobol
+found: '2026-12-21'
+found_by: the nightly cross-tool run, crustsmith seed 20808003
+culprits:
+  ferrobol: df4faef
+story:
+- >-
+  Moving a group in COBOL copies its bytes, whatever is in them. ferrobol keeps
+  every field as a separate value and has no bytes to copy, so it treats the group
+  as a number that belongs to nobody, and the fields inside don't change.
+- >-
+  This isn't a slip in one line of the compiler. It is what happens when a design
+  meets a feature it left out. The fix is a new way to store everything, and it
+  was already being written when the fuzzer filed its evidence.
+links:
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/27
+- text: The rewrite
+  url: https://github.com/cobolverse/ferrobol/pull/21
+- text: The nightly agreement board
+  url: https://cobolverse.github.io/#agreement

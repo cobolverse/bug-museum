@@ -1,0 +1,29 @@
+number: 36
+title: Thirty-seven digits are not enough
+species: Digitus ultimus
+wing: ourobol
+found: '2026-12-19'
+found_by: crustsmith-diff, seed 467 of 1,000
+culprits:
+  ourobol: b49a15d
+  gcobol-15: null
+  gcobol-16: null
+  ferrobol: df4faef
+story:
+- >-
+  Neither division comes out even, but their difference is exactly 406,696. To see
+  that, both have to be cut off at the same place. ourobol kept up to 38 digits
+  of each, and sometimes one digit fewer. It filled the gap with a zero, the difference
+  came out a hair under, and the answer dropped to 406,695.
+- >-
+  The fix does long division one digit at a time, the way it is taught in school,
+  until both numbers are equally long. After that, all 1,000 programs in the run
+  agreed with GnuCOBOL.
+- >-
+  Running it again for the museum showed gcobol making the same slip. COBOL lets
+  each compiler choose how many digits to keep in the middle of a sum, so its maintainers
+  may call this one a choice rather than a bug. ferrobol finds the right number
+  and then puts a minus sign on it, in a field that has no room for one.
+links:
+- text: Fix
+  url: https://github.com/cobolverse/ourobol/pull/8

@@ -1,0 +1,13 @@
+{
+  "cobol2rust": {
+    "version": "b528d9b",
+    "verdict": "WRONG",
+    "output": [
+      "Q=0000.00 R=0000.00"
+    ],
+    "at": [
+      1,
+      15
+    ]
+  }
+}

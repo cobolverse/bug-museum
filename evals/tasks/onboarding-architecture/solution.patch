@@ -1,0 +1,16 @@
+diff --git a/ANSWERS.yaml b/ANSWERS.yaml
+new file mode 100644
+index 0000000..9bfb4b7
+--- /dev/null
++++ b/ANSWERS.yaml
+@@ -0,0 +1,10 @@
++lib_may_depend_on: [copybooks]
++forbidden_in_lib: DISPLAY
++judge_subprogram: VERDICT
++interface_copybook: src/copy/VERDREC.cpy
++mutation_command: make mutation
++mutation_min_score: 0.95
++protected_paths: [.github/workflows/, project.yaml, tools/]
++judge_exit_on_bad_input: 2
++property_seed_variable: PROP_SEED
++exhibit_is_not_a_bug: only-other

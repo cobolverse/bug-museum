@@ -1,0 +1,13 @@
+{
+  "cobol2rust": {
+    "version": "f8607a8",
+    "verdict": "WRONG",
+    "output": [
+      "[ACCT21208   ]"
+    ],
+    "at": [
+      1,
+      6
+    ]
+  }
+}

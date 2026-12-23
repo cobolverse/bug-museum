@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PICA.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC A(5) VALUE SPACES.
+       PROCEDURE DIVISION.
+           MOVE "ABC" TO A
+           DISPLAY "[" A "]"
+           STOP RUN.

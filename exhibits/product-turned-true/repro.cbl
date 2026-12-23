@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PRODSUB.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 B PIC 9 VALUE 7.
+       01 C PIC 9 VALUE 1.
+       01 K PIC S9(5) VALUE 0.
+       PROCEDURE DIVISION.
+           COMPUTE K = B - 2 * C * C
+           DISPLAY "K=" K
+           STOP RUN.

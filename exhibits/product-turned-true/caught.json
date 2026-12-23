@@ -1,0 +1,13 @@
+{
+  "gcobol-15": {
+    "version": "15.2.0",
+    "verdict": "WRONG",
+    "output": [
+      "K=+00000"
+    ],
+    "at": [
+      1,
+      8
+    ]
+  }
+}

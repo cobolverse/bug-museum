@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ONLYOTHR.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 X PIC 9 VALUE 1.
+       PROCEDURE DIVISION.
+           EVALUATE X
+               WHEN OTHER
+                   DISPLAY "OTHER"
+           END-EVALUATE
+           STOP RUN.

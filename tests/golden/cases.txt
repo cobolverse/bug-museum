@@ -1,0 +1,17 @@
+# Which spec test cases each golden test proves (make check-specs reads this).
+right: TC-JUD-001
+wrong: TC-JUD-002
+trailing_space: TC-JUD-003
+column_120: TC-JUD-004
+crashed: TC-JUD-005
+refused: TC-JUD-005
+hung: TC-JUD-005
+bad_exit: TC-JUD-005
+too_long: TC-JUD-006
+too_many_wanted: TC-JUD-006
+too_many_got: TC-JUD-006
+unknown_fact: TC-JUD-007
+no_bar: TC-JUD-007
+bad_status: TC-JUD-007
+big_status: TC-JUD-007
+empty: TC-JUD-008

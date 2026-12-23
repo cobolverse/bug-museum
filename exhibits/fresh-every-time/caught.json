@@ -1,0 +1,9 @@
+{
+  "gnucobol": {
+    "version": "3.2.0",
+    "verdict": "CRASHED",
+    "output": [],
+    "message": "attempt to reference invalid memory address (signal)",
+    "status": 139
+  }
+}

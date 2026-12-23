@@ -1,0 +1,16 @@
+{
+  "cobol2rust": {
+    "version": "f8607a8",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "error: line 7: expected '.', found 'PIC'",
+    "status": 1
+  },
+  "ferrobol": {
+    "version": "03a98c3",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "parse error: line 7: expected level number in WORKING-STORAGE, found Word(\"D2\")",
+    "status": 1
+  }
+}

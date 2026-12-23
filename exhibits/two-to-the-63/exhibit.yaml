@@ -1,0 +1,34 @@
+number: 12
+title: Two to the 63rd is negative
+species: Potentia inversa
+wing: gnucobol
+found: '2026-12-07'
+found_by: >-
+  cobolc, a C compiler written in COBOL, when its bit shifts gave nonsense
+culprits:
+  gnucobol: null
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  GnuCOBOL normally does arithmetic in decimal, with as many digits as it needs.
+  When both numbers are written out in the program, though, it works out the answer
+  at compile time, using a 64-bit integer. Two to the 63rd is one more than that
+  integer can hold, so it wraps around to a negative number. Two to the 64th becomes
+  0.
+- Put the 63 in a variable and the answer is exact.
+- >-
+  cobolc turns C into COBOL, and it had used powers of two to shift bits. Every
+  C program that shifted a number right by 63 got a wrong answer, and nothing failed
+  to compile. The fix was to stop asking GnuCOBOL and write the powers out as numbers.
+- >-
+  gcobol was added to this pin while the museum was being built. It gets the sign
+  right and then stops being exact: the first twelve digits are correct and the
+  rest are zeros. The answer looks tidy, which makes it easier to believe than a
+  negative number. The museum usually takes GnuCOBOL's word for what is right. For
+  this one, both big compilers are wrong and the answer comes from arithmetic.
+links:
+- text: cobolc's incident reports
+  url: https://cobolverse.github.io/cobolc/
+- text: The fix in cobolc
+  url: https://github.com/cobolverse/cobolc/commit/5a7896b

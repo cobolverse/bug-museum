@@ -1,0 +1,26 @@
+number: 24
+title: Rounded in the wrong place
+species: Rotundatio errans
+wing: shared
+found: '2026-12-15'
+found_by: >-
+  cobol-bench, which checks every answer before it times anything
+culprits:
+  cobol2rust: f8607a8
+  ferrobol: 03a98c3
+story:
+- >-
+  COBOL puts `ROUNDED` next to the field that receives the answer. Both compilers
+  wanted it at the end of the line, a form GnuCOBOL and gcobol reject. So no program
+  that rounded could be compiled by all four.
+- >-
+  ferrobol now accepts the word and still gets the answer wrong. It keeps two decimal
+  places while it calculates, so 0.6666 is already 0.66 when the time comes to round
+  it. Removing one bug can be how you meet the next.
+links:
+- text: Report for cobol2rust
+  url: https://github.com/cobolverse/cobol2rust/issues/5
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/2
+- text: Fix in cobol2rust
+  url: https://github.com/cobolverse/cobol2rust/pull/12

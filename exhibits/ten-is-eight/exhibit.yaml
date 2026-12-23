@@ -1,0 +1,20 @@
+number: 35
+title: Ten is eight
+species: Octonarius latens
+wing: ourobol
+found: '2026-12-18'
+found_by: adding decimals to ourobol, and reading the C it wrote
+culprits:
+  ourobol: 8cc9a39
+story:
+- >-
+  ourobol translates COBOL to C, and it copied numbers across as they were written.
+  In COBOL, 010 is ten with a zero in front. In C, a zero in front means the number
+  is in base 8, so 010 is eight.
+- >-
+  COBOL programmers write leading zeros all the time, to make columns line up. Any
+  of those numbers, if it had no 8 or 9 in it, silently became a smaller one. With
+  an 8 or a 9 the C compiler would at least have complained.
+links:
+- text: Fix, near the end of the list
+  url: https://github.com/cobolverse/ourobol/pull/4

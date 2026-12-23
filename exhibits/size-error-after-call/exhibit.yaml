@@ -1,0 +1,27 @@
+number: 3
+title: The subprogram that poisoned its caller
+species: Vocatio venenata
+wing: gcobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing gcobol with GnuCOBOL on random programs
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  A subprogram adds 1 to 999, catches the overflow properly, and returns. The caller
+  then stores the number 5 and crashes.
+- >-
+  The first line of output, from the subprogram, is lost as well, most likely still
+  sitting in a buffer when the program died. So the crash also hides the evidence
+  that the call had worked. Swap the caller's `COMPUTE` for an `ADD` and there is
+  no crash.
+- >-
+  It may be the same fault as the crash that depends on what never ran: both need
+  two `ON SIZE ERROR` statements that run in an unexpected order.
+links:
+- text: Listed in crustsmith
+  url: https://github.com/cobolverse/crustsmith#known-compiler-bugs
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/gcobol-size-error-after-call.cbl

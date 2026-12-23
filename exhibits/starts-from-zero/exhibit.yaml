@@ -1,0 +1,21 @@
+number: 32
+title: The counter that forgot
+species: Numerus immemor
+wing: ferrobol
+found: '2026-12-20'
+found_by: the nightly cross-tool run, in its first trial
+culprits:
+  ferrobol: df4faef
+story:
+- >-
+  `INSPECT ... TALLYING` counts letters and adds them to a counter. It adds. If
+  the counter is at 10 and there are three As, the answer is 13. ferrobol puts 3
+  in the counter.
+- >-
+  Most programs set the counter to 0 just before, and those are fine. The fuzzer
+  doesn't know about good habits, so it found this within its first 15 programs.
+links:
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/27
+- text: The nightly run that found it
+  url: https://github.com/cobolverse/crustsmith/pull/16

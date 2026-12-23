@@ -1,0 +1,21 @@
+number: 17
+title: Account 21208, formerly 021208
+species: Nulla praecedens
+wing: cobol2rust
+found: '2026-12-15'
+found_by: >-
+  cobol-bench, which checks every answer before it times anything
+culprits:
+  cobol2rust: f8607a8
+story:
+- >-
+  A six-digit number in COBOL is six characters, zeros included. cobol2rust turned
+  it into text the way Rust would, and the leading zero disappeared.
+- >-
+  The benchmark that caught it built strings and counted the zeros in them. The
+  right count was 573,108. cobol2rust found 202,571, and finished first.
+links:
+- text: Report
+  url: https://github.com/cobolverse/cobol2rust/issues/5
+- text: Fix
+  url: https://github.com/cobolverse/cobol2rust/pull/12

@@ -1,0 +1,22 @@
+number: 27
+title: 1234 in a field for two
+species: Campus repletus
+wing: ferrobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing ferrobol with GnuCOBOL on random programs
+culprits:
+  ferrobol: 03a98c3
+story:
+- >-
+  A field that is two digits wide holds two digits. Put 1234 in it and COBOL keeps
+  the 34 without complaint. It looks like a bug and it is the rule, and forty years
+  of programs rely on it.
+- >-
+  ferrobol kept the whole number, which is what any newer language would do. A compiler
+  for an old language has to copy its surprises too.
+links:
+- text: Report
+  url: https://github.com/cobolverse/ferrobol/issues/3
+- text: Fix
+  url: https://github.com/cobolverse/ferrobol/pull/7

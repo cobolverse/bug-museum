@@ -1,0 +1,24 @@
+{
+  "gcobol-15": {
+    "version": "15.2.0",
+    "verdict": "WRONG",
+    "output": [
+      "[ONETWO                                                      ]"
+    ],
+    "at": [
+      1,
+      5
+    ]
+  },
+  "gcobol-16": {
+    "version": "16.0.1",
+    "verdict": "WRONG",
+    "output": [
+      "[ONETWO                                                      ]"
+    ],
+    "at": [
+      1,
+      5
+    ]
+  }
+}

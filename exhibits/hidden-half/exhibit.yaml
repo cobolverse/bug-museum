@@ -1,0 +1,22 @@
+number: 28
+title: The three that was three and a half
+species: Semis occultum
+wing: ferrobol
+found: '2026-12-15'
+found_by: >-
+  cobol-bench, which checks every answer before it times anything
+culprits:
+  ferrobol: 03a98c3
+story:
+- >-
+  Is 7 odd? Divide it by 2, keep the whole part, multiply back and see what is missing.
+  ferrobol divided, displayed 3, and said nothing was missing.
+- >-
+  The field showed 3 and held 3.5. Multiplied back, that gives exactly 7, so every
+  number was even. A wrong value that displays correctly is the worst kind to debug,
+  because printing it, the first thing anyone tries, tells you all is well.
+links:
+- text: Report
+  url: https://github.com/cobolverse/ferrobol/issues/2
+- text: Fix
+  url: https://github.com/cobolverse/ferrobol/pull/7

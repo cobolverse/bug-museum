@@ -1,0 +1,24 @@
+{
+  "cobol2rust": {
+    "version": "be25981",
+    "verdict": "WRONG",
+    "output": [
+      "[23244]"
+    ],
+    "at": [
+      1,
+      6
+    ]
+  },
+  "ferrobol": {
+    "version": "df4faef",
+    "verdict": "WRONG",
+    "output": [
+      "[23244]"
+    ],
+    "at": [
+      1,
+      6
+    ]
+  }
+}

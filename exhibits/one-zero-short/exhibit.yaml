@@ -1,0 +1,26 @@
+number: 9
+title: Three zeros went missing
+species: Nulla solitaria
+wing: gcobol
+found: '2026-12-21'
+found_by: the nightly cross-tool run, crustsmith seed 20808013
+culprits:
+  gcobol-16: null
+  ferrobol: df4faef
+story:
+- >-
+  `VALUE ZERO` on a group fills the whole group with zeros. gcobol 15 does that.
+  gcobol 16 writes a single 0, and the field even displays at the wrong width.
+- >-
+  This one was found by a machine while everyone was doing something else. Every
+  night a workflow runs 200 new random programs through five compilers, and 22 of
+  gcobol's went wrong that night. The program that led here was 289 lines long.
+  cobreduce cut it to 7 in 20 seconds, over 468 attempts.
+- >-
+  gcobol 15 is right and 16 is wrong, so something changed between them. That makes
+  it a regression. ferrobol misses too, further off: it leaves the group blank.
+links:
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/27
+- text: The nightly agreement board
+  url: https://cobolverse.github.io/#agreement

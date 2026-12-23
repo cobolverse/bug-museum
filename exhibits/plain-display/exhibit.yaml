@@ -1,0 +1,24 @@
+number: 31
+title: What DISPLAY left out
+species: Ostentatio nuda
+wing: ferrobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing ferrobol with GnuCOBOL on random programs
+culprits:
+  ferrobol: 03a98c3
+story:
+- >-
+  A signed number shows its sign even when it is positive, and a text field shows
+  all of its characters, spaces included. ferrobol printed the number without the
+  plus and the text without the spaces.
+- >-
+  Both were choices rather than accidents, and the second was in its README. They
+  still made ferrobol disagree with GnuCOBOL on nearly every random program, which
+  buried the bugs that mattered. Only 78 of 300 programs matched before this and
+  a few others were fixed.
+links:
+- text: Report
+  url: https://github.com/cobolverse/ferrobol/issues/3
+- text: Fix
+  url: https://github.com/cobolverse/ferrobol/pull/8

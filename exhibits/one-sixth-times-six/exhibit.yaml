@@ -1,0 +1,21 @@
+number: 19
+title: A sixth, six times over
+species: Fractio nimis bona
+wing: cobol2rust
+found: '2026-12-11'
+found_by: cobreduce, cutting a random program from 163 lines to 15
+culprits:
+  cobol2rust: f8607a8
+story:
+- >-
+  Mathematically the answer is 1. GnuCOBOL and gcobol both say 0.9, and in COBOL
+  that is the expected answer: 1/6 is kept as a long row of decimal digits, 0.1666...,
+  and six of those make 0.9999..., which is cut to 0.9 to fit the field.
+- >-
+  cobol2rust says 1.0, because binary floating point happens to round the other
+  way. It is the only program in the museum where the wrong answer is the better
+  one. Matching the decimal behaviour exactly is on cobol2rust's list, and until
+  then this bug stays on its pin.
+links:
+- text: Reduced example in cobreduce
+  url: https://github.com/cobolverse/cobreduce/tree/main/examples/divide-intermediate

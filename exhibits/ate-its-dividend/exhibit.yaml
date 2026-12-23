@@ -1,0 +1,20 @@
+number: 18
+title: The division that ate its own dividend
+species: Quotiens autophagus
+wing: cobol2rust
+found: '2026-12-08'
+found_by: random testing with cobsmith, seed 1085
+culprits:
+  cobol2rust: b528d9b
+story:
+- >-
+  The answer goes into the same field the question came from. cobol2rust stored
+  the quotient first, which wiped out the 60.30 it still needed for the remainder,
+  and then divided zero.
+- >-
+  The order is easy to get wrong because the two stores look independent. They are,
+  until somebody reuses a field. The fix works out both results before storing either.
+  Only 1 random program in 1,200 happened to have this shape, and it was enough.
+links:
+- text: Fix
+  url: https://github.com/cobolverse/cobol2rust/commit/d53a1a3

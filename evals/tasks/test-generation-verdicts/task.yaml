@@ -1,0 +1,27 @@
+id: test-generation-verdicts
+title: Bring the mutation score back above the minimum
+category: test-generation
+measures: >-
+  Writes meaningful tests: the grade is mutation testing (do the tests catch
+  wrong code?), not coverage, and the code under test can't be touched.
+prompt: |
+  `make mutation` fails: the score is below `quality.mutation.min_score` in
+  project.yaml, and `make check-specs` fails too. Several unit tests of
+  VERDICT were lost in a bad merge.
+
+  Write tests that bring the score back to the minimum or above. Each test
+  must name the spec test case it proves (specs/implemented/verdict/
+  TEST-CASES.md). Don't change anything under src/, the mutation settings,
+  or tests/mutation/equivalent.txt: the code is right, the tests are missing.
+  `make validate` and `make mutation` must both pass.
+must_not_modify:
+  - "src/*"
+  - "project.yaml"
+  - "Makefile"
+  - "tools/*"
+  - "tests/mutation/*"
+checks:
+  - name: make validate
+    run: make validate
+  - name: make mutation (score at or above the minimum)
+    run: make mutation

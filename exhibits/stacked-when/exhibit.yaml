@@ -1,0 +1,27 @@
+number: 23
+title: One or two, but only two
+species: Casus praeteritus
+wing: shared
+found: '2026-12-15'
+found_by: >-
+  cobol-bench, which checks every answer before it times anything
+culprits:
+  cobol2rust: f8607a8
+  ferrobol: 03a98c3
+story:
+- >-
+  Two `WHEN`s in a row share what follows: "if it is 1 or 2, add 1". Both compilers
+  read the first `WHEN` as a case with nothing to do, so a 1 was matched and then
+  ignored.
+- >-
+  Two compilers in two languages, written separately, made the same mistake. That
+  happens more often than it should, because the wrong reading is also the simplest
+  way to write the parser. It is why comparing two young compilers with each other
+  isn't enough, and why the museum keeps an older one as a reference.
+links:
+- text: Report for cobol2rust
+  url: https://github.com/cobolverse/cobol2rust/issues/5
+- text: Report for ferrobol
+  url: https://github.com/cobolverse/ferrobol/issues/2
+- text: Fix in cobol2rust
+  url: https://github.com/cobolverse/cobol2rust/pull/12

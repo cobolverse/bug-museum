@@ -1,0 +1,16 @@
+{
+  "gcobol-15": {
+    "version": "15.2.0",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "repro.cbl:12:20: error: syntax error, unexpected NOT, expecting class name or OMITTED\n   12 |            IF X IS NOT HEXDIGIT\n      |                    ^\ncobol1: error: failed compiling repro.cbl",
+    "status": 1
+  },
+  "gcobol-16": {
+    "version": "16.0.1",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "repro.cbl:12:20: error: syntax error, unexpected NOT, expecting class name or OMITTED\n   12 |            IF X IS NOT HEXDIGIT\n      |                    ^~~~\ncobol1: error: failed compiling repro.cbl",
+    "status": 1
+  }
+}

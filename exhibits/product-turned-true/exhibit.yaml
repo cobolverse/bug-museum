@@ -1,0 +1,27 @@
+number: 1
+title: Seven minus two is zero
+species: Productum veritatis
+wing: gcobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing gcobol with GnuCOBOL on random programs
+culprits:
+  gcobol-15: null
+story:
+- >-
+  Take a number, subtract a product of three factors, and gcobol 15 answers 0 or
+  1. Not a rounded answer or a truncated one: 0 or 1, as if it had been asked a
+  yes-or-no question instead of a sum.
+- >-
+  The shape has to be exact. `B - X * Y` is right. `B + X * Y * Z` is right. Only
+  a subtraction next to a product that contains another operation goes wrong, which
+  is how it can hide in a compiler that passes thousands of arithmetic tests. `ON
+  SIZE ERROR` misses it too, because 1 fits in any field.
+- >-
+  The fuzzer found it because it writes expressions no person would bother to write.
+  The package of gcobol 16 in Ubuntu 26.04 gets it right.
+links:
+- text: Listed in crustsmith
+  url: https://github.com/cobolverse/crustsmith#known-compiler-bugs
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/gcobol-product-subtraction.cbl

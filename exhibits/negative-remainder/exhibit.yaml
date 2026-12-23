@@ -1,0 +1,25 @@
+number: 4
+title: No remainders below zero
+species: Residuum negatum
+wing: gcobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing gcobol with GnuCOBOL on random programs
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  -1296 divided by 504 is -2, with -288 left over. gcobol gets the -2, then reports
+  a size error and stores a remainder of 0. Leave out `ON SIZE ERROR` and it stores
+  the 0 without a word.
+- >-
+  It matters to ourobol, a COBOL compiler written in COBOL that gcobol builds first.
+  ourobol survives because its own source never divides a negative number.
+links:
+- text: Listed in crustsmith
+  url: https://github.com/cobolverse/crustsmith#known-compiler-bugs
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/gcobol-remainder-negative.cbl
+- text: Known stage-0 bugs in ourobol
+  url: https://github.com/cobolverse/ourobol#readme

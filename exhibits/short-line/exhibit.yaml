@@ -1,0 +1,22 @@
+number: 11
+title: The spaces nobody typed
+species: Spatium oblitum
+wing: gcobol
+found: '2026-12-20'
+found_by: ourobol's test suite, checked against GnuCOBOL
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  A COBOL card is 80 columns wide, and code stops at column 72. When a quoted string
+  continues on the next line, everything up to column 72 belongs to it, including
+  spaces that were never typed. The first line here ends early, so the string has
+  a wide gap in the middle.
+- >-
+  gcobol stops at the last character on the line and joins the two halves. Its answer,
+  `ONETWO`, is what almost anyone would expect today. It isn't what the standard
+  says, and a program written for punched cards can depend on the gap.
+links:
+- text: Known stage-0 bugs in ourobol
+  url: https://github.com/cobolverse/ourobol#readme

@@ -1,0 +1,63 @@
+# The museum on GitHub Pages. Every exhibit goes through every compiler
+# here, so a label says what the compilers really did, never what somebody
+# typed. Pull requests use pinned compilers and keep the site as an artifact.
+# main, and a run every Monday, use the newest version of each compiler and
+# publish: a fixed bug becomes extinct without anyone editing its page.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain (GnuCOBOL 3.2, gcobol 15 and 16)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gnucobol3 gcobol-15 gcobol-16 python3-yaml
+      - name: cobol2rust, ferrobol and ourobol
+        env:
+          WHICH: ${{ github.event_name == 'pull_request' && 'pinned' || 'latest' }}
+        run: |
+          if [ "$WHICH" = pinned ]; then
+            scripts/get-compilers.sh
+          else
+            scripts/get-compilers.sh --latest
+          fi
+      - name: Run every exhibit and build the site
+        run: make site SITE_FLAGS=--strict
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

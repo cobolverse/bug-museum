@@ -1,0 +1,185 @@
+diff --git a/specs/proposed/expected-status/DESIGN.md b/specs/implemented/expected-status/DESIGN.md
+similarity index 100%
+rename from specs/proposed/expected-status/DESIGN.md
+rename to specs/implemented/expected-status/DESIGN.md
+diff --git a/specs/implemented/expected-status/IMPLEMENTATION.md b/specs/implemented/expected-status/IMPLEMENTATION.md
+new file mode 100644
+index 0000000..8ddd3a6
+--- /dev/null
++++ b/specs/implemented/expected-status/IMPLEMENTATION.md
+@@ -0,0 +1,8 @@
++# Implementation: expected-status
++
++- **Code:** `src/copy/VERDREC.cpy` (VERD-WANT-RC), `src/lib/VERDICT.cbl`
++  (DECIDE-VERDICT), `src/app/JUDGE.cbl` (TAKE-FACT).
++- **Tests:** TC-XST-001 to 003 in `tests/unit/VERDICT.cut`, TC-XST-004 in
++  `tests/golden/expected_status`.
++- **Deviations from the spec:** none.
++- **Follow-ups:** none.
+diff --git a/specs/proposed/expected-status/SPEC.md b/specs/implemented/expected-status/SPEC.md
+similarity index 98%
+rename from specs/proposed/expected-status/SPEC.md
+rename to specs/implemented/expected-status/SPEC.md
+index 1d257ad..7e7edef 100644
+--- a/specs/proposed/expected-status/SPEC.md
++++ b/specs/implemented/expected-status/SPEC.md
+@@ -1,7 +1,7 @@
+ ---
+ id: expected-status
+ title: Programs that should end with a status other than 0
+-status: approved
++status: implemented
+ owner: "@iladin"
+ approved_by: "@iladin"
+ interfaces: [VERDICT, museum-judge]
+diff --git a/specs/proposed/expected-status/TEST-CASES.md b/specs/implemented/expected-status/TEST-CASES.md
+similarity index 100%
+rename from specs/proposed/expected-status/TEST-CASES.md
+rename to specs/implemented/expected-status/TEST-CASES.md
+diff --git a/specs/proposed/expected-status/IMPLEMENTATION.md b/specs/proposed/expected-status/IMPLEMENTATION.md
+deleted file mode 100644
+index 056baa4..0000000
+--- a/specs/proposed/expected-status/IMPLEMENTATION.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Implementation: expected-status
+-
+-Not implemented yet.
+diff --git a/src/app/JUDGE.cbl b/src/app/JUDGE.cbl
+index 4078391..e87e79b 100644
+--- a/src/app/JUDGE.cbl
++++ b/src/app/JUDGE.cbl
+@@ -5,6 +5,7 @@
+       * fact per line, and writes the verdict on stdout:               *
+       *   C 0            the compiler's exit status                    *
+       *   R 139          the program's exit status                     *
++      *   S 0            the status it should end with                 *
+       *   T              it ran too long and was stopped               *
+       *   W|K=+00007|    a line it should print, between bars          *
+       *   G|K=+00000|    a line it printed                             *
+@@ -73,6 +74,9 @@
+                WHEN IN-REC(1:2) = "R "
+                    PERFORM READ-NUMBER
+                    MOVE WS-NUMBER TO VERD-RUN-RC
++               WHEN IN-REC(1:2) = "S "
++                   PERFORM READ-NUMBER
++                   MOVE WS-NUMBER TO VERD-WANT-RC
+                WHEN IN-REC = "T"
+                    SET VERD-TIMED-OUT TO TRUE
+                WHEN IN-REC(1:2) = "W|"
+@@ -104,7 +108,7 @@
+                        END-IF
+                    END-IF
+                WHEN OTHER
+-                   MOVE "not a C, R, T, W or G line" TO WS-PROBLEM
++                   MOVE "not a C, R, S, T, W or G line" TO WS-PROBLEM
+            END-EVALUATE.
+ 
+        READ-NUMBER.
+diff --git a/src/copy/VERDREC.cpy b/src/copy/VERDREC.cpy
+index 7a89101..bdfee97 100644
+--- a/src/copy/VERDREC.cpy
++++ b/src/copy/VERDREC.cpy
+@@ -11,6 +11,8 @@
+            05  VERD-COMPILE-RC         PIC 9(3).
+       *    The program's exit status; 128 + N is death by signal N.
+            05  VERD-RUN-RC             PIC 9(3).
++      *    The exit status it should end with.
++           05  VERD-WANT-RC            PIC 9(3).
+       *    Whether the program was stopped for running too long.
+            05  VERD-TIMEOUT            PIC X.
+                88  VERD-TIMED-OUT          VALUE "Y".
+@@ -26,7 +28,7 @@
+                10  VERD-GOT-TEXT       PIC X(120).
+       *    Out: the verdict.
+            05  VERD-STATUS             PIC X(2).
+-      *        Ran, printed exactly the right thing, exit status 0.
++      *        Ran, printed exactly the right thing, right status.
+                88  VERD-RIGHT              VALUE "00".
+       *        Ran, and printed something else. Nothing said so.
+                88  VERD-WRONG              VALUE "01".
+@@ -36,7 +38,7 @@
+                88  VERD-REFUSED            VALUE "03".
+       *        Never finished.
+                88  VERD-HUNG               VALUE "04".
+-      *        Printed the right thing, then a non-zero exit status.
++      *        Printed the right thing, then the wrong exit status.
+                88  VERD-BAD-EXIT           VALUE "05".
+       *        More than 20 lines, or a line over 120 characters.
+                88  VERD-BAD-INPUT          VALUE "90".
+diff --git a/src/lib/VERDICT.cbl b/src/lib/VERDICT.cbl
+index 8e02dbe..c29dc0d 100644
+--- a/src/lib/VERDICT.cbl
++++ b/src/lib/VERDICT.cbl
+@@ -38,7 +38,8 @@
+                        SET VERD-CRASHED TO TRUE
+                    WHEN OTHER
+                        PERFORM COMPARE-OUTPUT
+-                       IF VERD-RIGHT AND VERD-RUN-RC > 0
++                       IF VERD-RIGHT
++                               AND VERD-RUN-RC NOT = VERD-WANT-RC
+                            SET VERD-BAD-EXIT TO TRUE
+                        END-IF
+                END-EVALUATE
+diff --git a/tests/golden/cases.txt b/tests/golden/cases.txt
+index 0ad97b8..d91f337 100644
+--- a/tests/golden/cases.txt
++++ b/tests/golden/cases.txt
+@@ -15,3 +15,4 @@ no_bar: TC-JUD-007
+ bad_status: TC-JUD-007
+ big_status: TC-JUD-007
+ empty: TC-JUD-008
++expected_status: TC-XST-004
+diff --git a/tests/golden/expected_status.in b/tests/golden/expected_status.in
+new file mode 100644
+index 0000000..cf187ce
+--- /dev/null
++++ b/tests/golden/expected_status.in
+@@ -0,0 +1,5 @@
++C 0
++R 4
++S 4
++W|OK|
++G|OK|
+diff --git a/tests/golden/expected_status.out b/tests/golden/expected_status.out
+new file mode 100644
+index 0000000..db561ff
+--- /dev/null
++++ b/tests/golden/expected_status.out
+@@ -0,0 +1 @@
++RIGHT
+diff --git a/tests/golden/expected_status.rc b/tests/golden/expected_status.rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/golden/expected_status.rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/unit/VERDICT.cut b/tests/unit/VERDICT.cut
+index ffc7153..cbde71e 100644
+--- a/tests/unit/VERDICT.cut
++++ b/tests/unit/VERDICT.cut
+@@ -105,6 +105,23 @@
+            PERFORM DECIDE-VERDICT
+            EXPECT VERD-WRONG TO BE TRUE
+ 
++       TESTCASE "TC-XST-001 the expected status is RIGHT"
++           MOVE 4 TO VERD-RUN-RC
++           MOVE 4 TO VERD-WANT-RC
++           PERFORM DECIDE-VERDICT
++           EXPECT VERD-RIGHT TO BE TRUE
++
++       TESTCASE "TC-XST-002 status 0 when 4 is expected is BAD-EXIT"
++           MOVE 4 TO VERD-WANT-RC
++           PERFORM DECIDE-VERDICT
++           EXPECT VERD-BAD-EXIT TO BE TRUE
++
++       TESTCASE "TC-XST-003 an expected signal is still CRASHED"
++           MOVE 139 TO VERD-RUN-RC
++           MOVE 139 TO VERD-WANT-RC
++           PERFORM DECIDE-VERDICT
++           EXPECT VERD-CRASHED TO BE TRUE
++
+        TESTCASE "TC-VER-009 a trial that doesn't fit is BAD-INPUT"
+            MOVE 121 TO VERD-WANT-LEN(2)
+            PERFORM DECIDE-VERDICT

@@ -1,0 +1,9 @@
+{
+  "gnucobol": {
+    "version": "3.2.0",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "LIBBOOK.cpy:1: error: continuation character expected\n    1 >        01 LIB-ITEM PIC X(5) VALUE \"LIB\".\n    2 | <EOF>\nrepro.cbl:7: warning: continuation of COBOL words used [-Wdialect]",
+    "status": 1
+  }
+}

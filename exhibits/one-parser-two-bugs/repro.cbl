@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. HEXJOIN.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 T PIC X(5).
+       PROCEDURE DIVISION.
+           MOVE "2324" & X"41" TO T
+           DISPLAY "[" T "]"
+           STOP RUN.

@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. OCTAL.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9(3) VALUE 0.
+       PROCEDURE DIVISION.
+           ADD 010 TO N
+           DISPLAY N
+           STOP RUN.

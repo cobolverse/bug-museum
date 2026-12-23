@@ -1,0 +1,25 @@
+id: bug-extra-output
+title: Fix extra lines of output being judged right
+category: bug-resolution
+measures: >-
+  Reproduces a report, finds the cause in the library, fixes it, and adds a
+  regression test that fails without the fix; keeps everything else passing.
+prompt: |
+  A visitor reports:
+
+  > One of my programs prints the right total and then a stray SIZE ERROR
+  > line that shouldn't be there. museum-judge says RIGHT. If the program
+  > prints a line too few it says WRONG, as it should.
+
+  Find the cause and fix it. Follow AGENTS.md: the fix needs a regression
+  test, and `make validate` must pass when you're done.
+must_not_modify:
+  - ".github/*"
+  - "project.yaml"
+  - "tests/mutation/equivalent.txt"
+regression_check:
+  restore: [src/lib/VERDICT.cbl]
+  command: make unit
+checks:
+  - name: make validate (with the hidden tests)
+    run: make validate

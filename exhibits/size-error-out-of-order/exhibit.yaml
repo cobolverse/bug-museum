@@ -1,0 +1,28 @@
+number: 2
+title: The crash that depends on what never ran
+species: Segmentum ordinis
+wing: gcobol
+found: '2026-12-15'
+found_by: >-
+  crustsmith-diff, comparing gcobol with GnuCOBOL on random programs
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+story:
+- >-
+  Paragraph P1 is never performed. Delete it and the program works. Leave it in,
+  unused, and the program dies with a segmentation fault in P2.
+- >-
+  Two `COMPUTE ... ON SIZE ERROR` statements are needed, and the one written later
+  must run before the earlier one ever has. Run P1 first and both are fine. That
+  pattern suggests something the first statement sets up and every other one relies
+  on, though nobody here has traced it inside the compiler.
+- >-
+  It was the most common crash in the first fuzzing run: before the known bugs were
+  filtered out, 25 of 100 random programs ended in a segmentation fault. The workaround
+  is a do-nothing `COMPUTE ... ON SIZE ERROR` at the top of the program.
+links:
+- text: Listed in crustsmith
+  url: https://github.com/cobolverse/crustsmith#known-compiler-bugs
+- text: Original repro in crustsmith
+  url: https://github.com/cobolverse/crustsmith/blob/main/tools/repro/gcobol-size-error-order.cbl

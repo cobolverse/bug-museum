@@ -1,0 +1,33 @@
+number: 8
+title: The last element is out of bounds
+species: Limes exclusus
+wing: gcobol
+found: '2026-12-15'
+found_by: >-
+  couple-relay's nightly fuzzing job, which failed before it could fuzz anything
+culprits:
+  gcobol-15: null
+  gcobol-16: null
+flags:
+  gcobol-15:
+  - -fcobol-exceptions=EC-ALL
+  gcobol-16:
+  - -fcobol-exceptions=EC-ALL
+story:
+- >-
+  A safety check that is off by one. With subscript checking turned on, gcobol stops
+  any program that touches the last element of a table: element 2 of 2, element
+  100 of 100, the only element of 1.
+- >-
+  couple-relay is a small web service written in COBOL. Its nightly job builds a
+  hardened copy with every runtime check on, and that copy died on startup, because
+  the service fills both slots of a two-slot table. All 47 test inputs failed before
+  the fuzzer ran once.
+- >-
+  Without the check the same program is fine, so the bug only bites people who asked
+  for more safety. The workaround is wonderfully crude: a script makes every table
+  one element longer, but only in the hardened build, and only if a probe shows
+  the compiler still has the bug.
+links:
+- text: Full report, with a table of 19 variants
+  url: https://github.com/cobolverse/couple-relay/issues/10

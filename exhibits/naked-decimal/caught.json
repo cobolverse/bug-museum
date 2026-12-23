@@ -1,0 +1,16 @@
+{
+  "cobol2rust": {
+    "version": "f8607a8",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "error: line 5: expected an operand, found '.'",
+    "status": 1
+  },
+  "ferrobol": {
+    "version": "03a98c3",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "parse error: line 5: bad VALUE clause, found Dot",
+    "status": 1
+  }
+}

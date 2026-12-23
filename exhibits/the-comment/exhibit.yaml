@@ -1,0 +1,24 @@
+number: 37
+title: The fuzzer was wrong
+species: Asteriscus falsus
+wing: false-alarms
+found: '2026-12-16'
+found_by: moving ferrobol to a new parser
+culprits:
+  ferrobol: 03a98c3
+story:
+- >-
+  ferrobol treats a line that starts with `*` as a comment, in any column. It is
+  a deliberate extra, with tests. The random program generator didn't know that.
+  When it wrapped a long sum, it sometimes began the next line with a multiplication
+  sign, and ferrobol skipped it.
+- >-
+  So the wrong answers were real and the compiler was doing what it promised. The
+  bug report went to the fuzzer instead, which now ends the line before the `*`.
+  It still isn't a comfortable promise: a valid program loses half a sum, and nothing
+  says so.
+links:
+- text: Report, against the fuzzer
+  url: https://github.com/cobolverse/crustsmith/issues/7
+- text: Fix in crustsmith
+  url: https://github.com/cobolverse/crustsmith/pull/8

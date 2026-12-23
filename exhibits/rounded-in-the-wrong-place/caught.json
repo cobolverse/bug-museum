@@ -1,0 +1,16 @@
+{
+  "cobol2rust": {
+    "version": "f8607a8",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "error: line 8: COMPUTE expects '=' after destination",
+    "status": 1
+  },
+  "ferrobol": {
+    "version": "03a98c3",
+    "verdict": "REFUSED",
+    "output": [],
+    "message": "parse error: line 8: expected statement, found Op(\"=\")",
+    "status": 1
+  }
+}
